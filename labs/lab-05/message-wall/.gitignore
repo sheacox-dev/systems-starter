@@ -1,0 +1,8 @@
+# dependencies
+node_modules/
+
+# SQLite database file (created when the server first runs)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
