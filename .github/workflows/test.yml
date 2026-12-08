@@ -1,0 +1,38 @@
+# Runs the app's Vitest tests on GitHub's servers, so every push and every
+# pull request shows a green check (tests pass) or a red X (tests fail).
+name: Tests
+
+on:
+  push:          # every push, to any branch
+  pull_request:  # every pull request, to any branch
+
+# The job only reads the code; it never needs to change the repo.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: npm test (app/)
+    runs-on: ubuntu-latest
+
+    # Every "run" step below runs inside app/, where package.json lives.
+    defaults:
+      run:
+        working-directory: app
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26  # Next.js needs >= 20.9; 26 matches local development
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci  # installs exactly what package-lock.json lists
+
+      - name: Run tests
+        run: npm test
