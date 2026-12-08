@@ -60,5 +60,5 @@ export async function setDone(id: string, done: boolean): Promise<void> {
     .eq("id", id);
   if (error) throw error;
   // RLS hides rows you don't own, so a blocked update changes 0 rows, not an error.
-  // if (count === 0) throw new Error("Task not found");
+  if (count === 0) throw new Error("Task not found");
 }
