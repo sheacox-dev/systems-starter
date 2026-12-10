@@ -20,7 +20,8 @@ Reply with JSON that matches the schema:
   - `internship`: a task or deadline for an internship
 - `dueDate`: the day it is due, or the day the shift starts, as YYYY-MM-DD.
 - `dueTime`: the time it is due, or the time the shift starts, as 24-hour HH:MM (for example
-  "23:59" or "09:00"). Use null if the text gives no time.
+  "23:59" or "09:00"). Use null if the text gives no time. Read 'midnight' as 23:59 on the day
+  it names (the end of that day), and 'noon' or a bare '12' as 12:00.
 
 If the text has more than one item, pick the one with the earliest date.
 
