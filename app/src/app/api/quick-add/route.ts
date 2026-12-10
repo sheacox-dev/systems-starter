@@ -1,6 +1,6 @@
 // POST /api/quick-add  { text, today }  →  { ok: true, item } | { ok: false, error, message }
 // Runs only on the server, so GEMINI_API_KEY never reaches the browser.
-import { runQuickAdd, type QuickAddError } from "@/lib/quick-add";
+import { forBrowser, runQuickAdd, type QuickAddError } from "@/lib/quick-add";
 
 const STATUS: Record<QuickAddError, number> = {
   empty_input: 400,
@@ -21,6 +21,7 @@ export async function POST(request: Request) {
     body = {};
   }
 
-  const result = await runQuickAdd(body.text, body.today);
+  // Token usage is for the eval script only; forBrowser drops it.
+  const result = forBrowser(await runQuickAdd(body.text, body.today));
   return Response.json(result, { status: result.ok ? 200 : STATUS[result.error] });
 }

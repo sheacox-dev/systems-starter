@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkInput, MAX_INPUT_CHARS, parseQuickAddOutput } from "@/lib/quick-add";
+import { checkInput, forBrowser, MAX_INPUT_CHARS, parseQuickAddOutput } from "@/lib/quick-add";
 
 const good = {
   isTask: true,
@@ -76,5 +76,20 @@ describe("checkInput (before any model call)", () => {
   it("rejects a missing or bad today date", () => {
     expect(checkInput("PS4 due Friday", undefined)).toBe("bad_date");
     expect(checkInput("PS4 due Friday", "2026-13-01")).toBe("bad_date");
+  });
+});
+
+describe("forBrowser (what the route sends)", () => {
+  const usage = { inputTokens: 500, outputTokens: 40, thinkingTokens: 0 };
+  const item = { name: "PS4", type: "assignment" as const, dueDate: "2026-12-11", dueTime: null };
+
+  it("drops usage from a success, keeping the same fields as before", () => {
+    expect(forBrowser({ ok: true, item, usage })).toEqual({ ok: true, item });
+  });
+
+  it("drops usage from not_a_task, keeping error and message", () => {
+    const sent = forBrowser({ ok: false, error: "not_a_task", message: "Not a task.", usage });
+    expect(sent).toEqual({ ok: false, error: "not_a_task", message: "Not a task." });
+    expect(sent).not.toHaveProperty("usage");
   });
 });

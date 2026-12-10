@@ -28,9 +28,28 @@ export type QuickAddError =
   | "bad_output"
   | "not_a_task";
 
+/** Tokens one Gemini call used (from usageMetadata). For the eval and cost notes only. */
+export type QuickAddUsage = {
+  inputTokens: number;
+  /** Everything billed as output: the answer plus any hidden "thinking" tokens. */
+  outputTokens: number;
+  /** The part of outputTokens spent thinking (0 if the model doesn't think). */
+  thinkingTokens: number;
+};
+
+/** What the browser gets. */
 export type QuickAddResponse =
   | { ok: true; item: QuickAddItem }
   | { ok: false; error: QuickAddError; message: string };
+
+/** What runQuickAdd returns: the browser response, plus usage when the model was called. */
+export type QuickAddResult = QuickAddResponse & { usage?: QuickAddUsage };
+
+/** Drops server-only fields (usage) so the browser gets exactly a QuickAddResponse. */
+export function forBrowser(result: QuickAddResult): QuickAddResponse {
+  if (result.ok) return { ok: true, item: result.item };
+  return { ok: false, error: result.error, message: result.message };
+}
 
 export const ERROR_MESSAGES: Record<QuickAddError, string> = {
   empty_input: "Paste some text first.",
@@ -43,7 +62,7 @@ export const ERROR_MESSAGES: Record<QuickAddError, string> = {
   not_a_task: "That doesn't look like a task, shift or internship duty.",
 };
 
-function fail(error: QuickAddError): QuickAddResponse {
+function fail(error: QuickAddError): QuickAddResult {
   return { ok: false, error, message: ERROR_MESSAGES[error] };
 }
 
@@ -116,7 +135,7 @@ async function loadPrompt(today: string): Promise<string> {
  * The one place the model is called. Used by the API route and by the Part C eval script.
  * Never throws: every failure comes back as { ok: false, error, message }.
  */
-export async function runQuickAdd(text: unknown, today: unknown): Promise<QuickAddResponse> {
+export async function runQuickAdd(text: unknown, today: unknown): Promise<QuickAddResult> {
   const inputError = checkInput(text, today);
   if (inputError) return fail(inputError);
 
@@ -136,6 +155,7 @@ export async function runQuickAdd(text: unknown, today: unknown): Promise<QuickA
   }
 
   let output: string | undefined;
+  let usage: QuickAddUsage | undefined;
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
@@ -149,6 +169,15 @@ export async function runQuickAdd(text: unknown, today: unknown): Promise<QuickA
       },
     });
     output = response.text;
+    const meta = response.usageMetadata;
+    if (meta) {
+      const thinkingTokens = meta.thoughtsTokenCount ?? 0;
+      usage = {
+        inputTokens: meta.promptTokenCount ?? 0,
+        outputTokens: (meta.candidatesTokenCount ?? 0) + thinkingTokens,
+        thinkingTokens,
+      };
+    }
   } catch (err) {
     if (err instanceof ApiError && err.status === 429) {
       console.error("quick-add: rate-limited by Gemini");
@@ -171,6 +200,6 @@ export async function runQuickAdd(text: unknown, today: unknown): Promise<QuickA
     console.error("quick-add: model output failed the Zod check", raw);
     return fail("bad_output");
   }
-  if (parsed === "not_a_task") return fail("not_a_task");
-  return { ok: true, item: parsed };
+  if (parsed === "not_a_task") return { ...fail("not_a_task"), usage };
+  return { ok: true, item: parsed, usage };
 }
