@@ -1,0 +1,7 @@
+id,today,input,expected_type,expected_date,expected_time
+1,2026-12-10,"Finance Homework due 12-11",assignment,2026-12-11,
+2,2026-12-10,"Complete Excel for Internship 12-10 9pm",internship,2026-12-10,21:00
+3,2026-12-10,"Work Shift 10-2 12-12",shift,2026-12-12,10:00
+7,2026-12-10,"Watch the summer I turned pretty",not_a_task,,
+
+
