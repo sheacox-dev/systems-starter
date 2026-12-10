@@ -2,6 +2,10 @@ id,today,input,expected_type,expected_date,expected_time
 1,2026-12-10,"Finance Homework due 12-11",assignment,2026-12-11,
 2,2026-12-10,"Complete Excel for Internship 12-10 9pm",internship,2026-12-10,21:00
 3,2026-12-10,"Work Shift 10-2 12-12",shift,2026-12-12,10:00
+4,2026-12-10,"shift sunday 12",shift,2026-12-13,12:00
+5,2026-12-10,"meeting with my manager",not_a_task,,
+6,2026-12-10,"tomorrow",not_a_task,,
 7,2026-12-10,"Watch the summer I turned pretty",not_a_task,,
-
-
+8,2026-12-10,"email professor end of semster notes",not_a_task,,
+9,2026-12-10,"Hi everyone, a few updates before break: Friday office hours are cancelled and the review session will be on Canvas. Your final project reflection is due Tuesday, December 15 by 5pm. Late work loses 10% per day.",assignment,2026-12-15,17:00
+10,2026-12-10,"internship standup moved to tmrw 9:30am",internship,2026-12-11,09:30
