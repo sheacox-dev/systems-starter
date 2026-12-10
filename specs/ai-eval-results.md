@@ -35,3 +35,11 @@ Incomplete run: cut short by a network outage, not counted.
 - Score: 14/14
 - Failing: none
 - Tokens: 6,639 in / 672 out over 14 calls with usage; average 474 in / 48 out per call
+
+## 2026-12-10 12:03
+
+- Model: `gemini-3.5-flash-lite`
+- Prompt: `bb379af` (prompts/quick-add.md)
+- Score: 16/16
+- Failing: none
+- Tokens: 7,613 in / 751 out over 16 calls with usage; average 476 in / 47 out per call
