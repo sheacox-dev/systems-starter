@@ -9,3 +9,7 @@ id,today,input,expected_type,expected_date,expected_time
 8,2026-12-10,"email professor end of semster notes",not_a_task,,
 9,2026-12-10,"Hi everyone, a few updates before break: Friday office hours are cancelled and the review session will be on Canvas. Your final project reflection is due Tuesday, December 15 by 5pm. Late work loses 10% per day.",assignment,2026-12-15,17:00
 10,2026-12-10,"internship standup moved to tmrw 9:30am",internship,2026-12-11,09:30
+11,2026-12-10,"Essay due next Friday",assignment,2026-12-18,
+12,2026-12-10,"Quiz 3 opens Monday, due Wednesday at midnight",assignment,2026-12-16,23:59
+13,2026-12-10,"PSA: the library closes early on 12/14",not_a_task,,
+14,2026-12-10,"shift 9pm-1am sat",shift,2026-12-12,21:00
