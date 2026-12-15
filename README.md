@@ -5,10 +5,11 @@
 *Fill this in during Lab 3 and keep it current. Sprint reviews are read against it. Note what
 changed and why when you revise it.*
 
-- **My user:** who the system is for (a role and an organization, no personal names)
-- **Their problem:** what goes wrong today, in one or two sentences
-- **The system:** what it does for them, in one sentence
-- **Working alone or in a pair:** (if a pair, your partner's name)
+- **My user:** My user is an overwhelmed student who is having trouble keeping up with work, school, and social activities.
+- **Their problem:** What goes wrong for them is being late. Their assignments are late, they are late for work, and they are just overwhelmed with life and how to work through this.
+- **The system:** Organizes all assignments, tasks, and shifts, while being easy to determine what needs to happen first.
+- **Working alone or in a pair:** I worked alone.
+- **What changed, and why:** "This week" did not have enough detail as I wanted, so I switched to Problem Tracker, which included all the detail I needed to have.
 
 ## Where the work lives
 

@@ -1,0 +1,3 @@
+1. i scored 10/10 on the first attempt, 12/14 on the harder set, and improved to 14/14 after learning one additional rule about using midnight and noon
+2. row 15 passed successfully this made me think about what actually projects the system from incorrect or harmful input, whether it is the prompt, the schedma, Zod valuation, or the student confirming the information before clicking add
+3. the instructions already explain what should happen when the model makes a mistake. i should focus on explaining how that situation would affecct the student and what they would experience.
