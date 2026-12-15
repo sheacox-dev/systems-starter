@@ -5,10 +5,10 @@
 *Fill this in during Lab 3 and keep it current. Sprint reviews are read against it. Note what
 changed and why when you revise it.*
 
-- **My user:** who the system is for (a role and an organization, no personal names)
-- **Their problem:** what goes wrong today, in one or two sentences
-- **The system:** what it does for them, in one sentence
-- **Working alone or in a pair:** (if a pair, your partner's name)
+- **My user:** my user is an overwhelmed student who is having trouble keeping up with work, school and social activies
+- **Their problem:** what goes wrong for them is being late, their assignments are late, they are late for work and just overwhelmed with life and how to work through this
+- **The system:** organizes all assingments, tasks and shifts, while being easy to determine what needs to happen first.
+- **Working alone or in a pair:** working alone
 
 ## Where the work lives
 
