@@ -477,8 +477,8 @@
   // Supabase connection. Both values are public: anyone who opens this page can read them. Row level security in
   // supabase/migrations is what keeps each person's rows private. Use the publishable key (sb_publishable_...) or the
   // older anon key. NEVER put the secret key (sb_secret_...) or the service_role key here: they skip those rules.
-  const SUPABASE_URL = '';
-  const SUPABASE_ANON_KEY = '';
+  const SUPABASE_URL = 'https://dozsfcskgtbsfmsyeuyn.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_W2NBvm-kNPcbMgaVPERaEw_uonZBFRi';
   const SESSION_KEY = 'problemTracker.session.v1'; // who is signed in. Like the Claude key, never part of an export.
   const PREFS_KEY = 'problemTracker.prefs.v1';
   const STATUSES = ['Open', 'In Progress', 'Blocked', 'Resolved', 'Closed'];

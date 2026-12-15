@@ -14,12 +14,17 @@ changed and why when you revise it.*
 
 | What | Link |
 |---|---|
-| Live app | |
+| Live app | <https://systems-starter-problem-tracker.vercel.app> |
 | Requirements | [discovery/requirements.md](discovery/requirements.md) |
-| v1 spec | [specs/v1-spec.md](specs/v1-spec.md) |
-| Architecture diagram | [architecture/diagram.md](architecture/diagram.md) |
-| Data model | [architecture/erd.md](architecture/erd.md) |
-| AI feature eval | [specs/ai-eval-results.md](specs/ai-eval-results.md) |
+| Spec | [specs/tracker-spec.md](specs/tracker-spec.md) |
+| Accounts and saved data spec | [specs/accounts-and-data.md](specs/accounts-and-data.md) |
+| AI feature spec | [specs/duplicate-check.md](specs/duplicate-check.md) |
+| AI feature eval | [specs/duplicate-check-eval-results.md](specs/duplicate-check-eval-results.md) |
+| Architecture diagram | [architecture/tracker-diagram.md](architecture/tracker-diagram.md) |
+| Data model | [architecture/tracker-erd.md](architecture/tracker-erd.md) |
+
+The system is the **Problem Tracker** in `tracker/`. The "This week" app in `app/`, along with
+`specs/v1-spec.md`, `specs/ai-feature.md`, and `architecture/diagram.md`, is from Labs 4 to 8.
 
 ## Folders
 
@@ -29,7 +34,10 @@ changed and why when you revise it.*
 | `sprints/` | Sprint plans and reviews, written by `/sprint-plan` and `/sprint-review` |
 | `discovery/` | Interview notes (names removed) and `requirements.md` |
 | `design/` | Flows, mockups, design decisions, usability test notes |
+| `tracker/` | The code for the system: one HTML file |
+| `tracker-tests/` | Its automated tests (`npm test`) and AI evaluation (`npm run eval`) |
+| `supabase/` | Its database tables and access rules, as SQL |
 | `specs/` | User stories, feature specs, task lists, AI evals |
 | `architecture/` | Architecture diagrams, ERD, SQL schema and policies |
-| `app/` | The code for your system |
+| `app/` | The "This week" app from Labs 4 to 8 |
 | `peer-review/` | Your peer code review of a classmate's system |
