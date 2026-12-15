@@ -18,7 +18,10 @@ and deployed, using Claude Code as their main tool. Many students are new to pro
 
 ## Project layout
 
-- `app/`: the student's system. Stack: Next.js (TypeScript) with Tailwind, Supabase for the
+- `tracker/`: the Problem Tracker, the student's Sprint 2 system. One HTML file, no build step, with
+  Supabase for data and sign-in. Vercel publishes this folder, so keep only the app in it. Its tests
+  and AI evaluation are in `tracker-tests/`, and its SQL is in `supabase/migrations/`.
+- `app/`: the "This week" app from Labs 4 to 8. Stack: Next.js (TypeScript) with Tailwind, Supabase for the
   database and sign-in, deployed on Vercel. Tests use Vitest.
 - `discovery/requirements.md` and `specs/`: the source of truth for what the system should do.
   Read them before building a feature, and check your work against the acceptance criteria in

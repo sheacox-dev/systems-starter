@@ -163,6 +163,38 @@ function AddForm({
   const [dueTime, setDueTime] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pasted, setPasted] = useState("");
+  const [filling, setFilling] = useState(false);
+  const [fillMessage, setFillMessage] = useState<string | null>(null);
+
+  // Smart quick-add: asks the server to read the pasted text, then fills in the form.
+  // It never saves; the student checks the fields and clicks Add (specs/ai-feature.md).
+  async function fillFromText() {
+    setFilling(true);
+    setFillMessage(null);
+    try {
+      const res = await fetch("/api/quick-add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: pasted, today: localToday() }),
+      });
+      const result = await res.json();
+      if (result.ok) {
+        setName(result.item.name);
+        setType(result.item.type);
+        setDueDate(result.item.dueDate);
+        setDueTime(result.item.dueTime ?? "");
+        setError(null);
+        setFillMessage("Filled in. Check the fields, then click Add.");
+      } else {
+        setFillMessage(result.message ?? "Something went wrong. Add the item by hand.");
+      }
+    } catch {
+      setFillMessage("Couldn't reach the server. Add the item by hand.");
+    } finally {
+      setFilling(false);
+    }
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -181,6 +213,39 @@ function AddForm({
   }
 
   return (
+    <>
+    <div className="mt-4 flex max-w-xl flex-col gap-2">
+      <label htmlFor="quick-add-text" className="font-medium">
+        Paste text
+      </label>
+      <textarea
+        id="quick-add-text"
+        rows={3}
+        maxLength={MAX_PASTE_CHARS}
+        placeholder="Paste a Canvas announcement, an email or a message from your manager"
+        value={pasted}
+        onChange={(e) => setPasted(e.target.value)}
+        className="rounded border px-2 py-1"
+      />
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={fillFromText}
+          disabled={filling || !pasted.trim()}
+          className="rounded bg-gray-700 px-3 py-1 text-white disabled:opacity-50"
+        >
+          {filling ? "Filling in…" : "Fill in form"}
+        </button>
+        <span className="text-sm text-gray-500">
+          {pasted.length}/{MAX_PASTE_CHARS}
+        </span>
+      </div>
+      {fillMessage && (
+        <p role="status" className="text-sm">
+          {fillMessage}
+        </p>
+      )}
+    </div>
     <form onSubmit={submit} className="mt-4 flex flex-wrap items-end gap-2">
       <input
         aria-label="Name"
@@ -225,5 +290,18 @@ function AddForm({
       </button>
       {error && <p className="w-full text-red-700">{error}</p>}
     </form>
+    </>
   );
+}
+
+// Matches MAX_INPUT_CHARS in lib/quick-add.ts (which the server checks). Not imported from
+// there because that file reads the API key and must stay out of browser code.
+const MAX_PASTE_CHARS = 2000;
+
+/** Today in the student's own time zone, as YYYY-MM-DD. (toISOString would give UTC.) */
+function localToday(): string {
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${mm}-${dd}`;
 }
