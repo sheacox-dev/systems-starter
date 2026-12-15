@@ -1,0 +1,3 @@
+Each task saves the ID of its area like school instead of typing the area name every time. I also added rules , so deleting a class doesn't break its tasks, and I can't delete an area that still has tasks in it. 
+With RLS off, user B could see A's tasks. But with RLS on,  B could only see B's own tasks. Hiding a button only hides it on the screen. Someone oculd still ask the database for the data directly. RLS is a lock on the database itslef. 
+My keys are in app/.env.local. That file is listed in .gitignore, which tells Git not to upload it. I checked my project on github.com, and env.local is not there.
