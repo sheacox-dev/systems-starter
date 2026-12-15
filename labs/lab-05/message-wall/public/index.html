@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Message Wall</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- BROWSER LAYER: what the user sees and clicks. -->
+  <main>
+    <h1>Message Wall</h1>
+
+    <form id="message-form">
+      <input id="message-input" type="text" name="content" maxlength="280"
+             placeholder="Write a short message…" autocomplete="off" required>
+      <button type="submit">Post</button>
+    </form>
+    <p id="status" role="status"></p>
+
+    <section id="wall" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
